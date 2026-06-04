@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#E63946">
+<meta name="description" content="Mercado Justo — Precios reales publicados por tu comunidad. Ahorra más, compra mejor.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MercadoJusto">
+<meta property="og:title" content="Mercado Justo ⚖️">
+<meta property="og:description" content="Precios reales publicados por tu comunidad.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mercado Justo ⚖️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --rojo:#E63946; --rojo-dark:#B5232F; --rojo-light:#FDECEA;
+  --verde:#2D9B5A; --verde-light:#E8F7EE;
+  --amarillo:#F4A60A; --amarillo-light:#FEF7E6;
+  --gris-bg:#F5F4F1; --gris-borde:#E2E0DA; --gris-texto:#7A7870;
+  --negro:#1A1916; --blanco:#FFFFFF;
+  --sombra:0 2px 16px rgba(0,0,0,0.08);
+  --r:14px; --r-sm:8px; --r-lg:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--gris-bg);color:var(--negro);min-height:100vh;padding-bottom:80px}
+
+/* HEADER */
+.header{background:var(--negro);padding:0 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.35)}
+.header-inner{max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:54px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:white;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+.logo-badge{background:var(--rojo);color:white;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px}
+.btn-perfil{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:white;padding:6px 12px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--blanco);border-top:1.5px solid var(--gris-borde);display:flex;z-index:100;box-shadow:0 -4px 20px rgba(0,0,0,0.08)}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 2px 10px;border:none;background:none;cursor:pointer;gap:2px}
+.bnav-icon{font-size:19px;line-height:1;transition:transform 0.2s}
+.bnav-label{font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;color:var(--gris-texto);transition:color 0.15s}
+.bnav-btn.active .bnav-icon{transform:scale(1.15)}
+.bnav-btn.active .bnav-label{color:var(--rojo);font-weight:700}
+
+/* MAIN */
+.main{max-width:700px;margin:0 auto;padding:14px 12px}
+.section{display:none;animation:fadeUp 0.22s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero-band{background:var(--negro);color:white;border-radius:var(--r-lg);padding:18px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;overflow:hidden}
+.hero-band::before{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;background:var(--rojo);border-radius:50%;opacity:0.1}
+.hero-band h1{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;line-height:1.25;position:relative}
+.hero-band p{font-size:12px;color:rgba(255,255,255,0.5);margin-top:4px;line-height:1.5}
+.stats-row{display:flex;gap:14px;flex-shrink:0;position:relative}
+.stat-item{text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:var(--rojo);line-height:1}
+.stat-label{font-size:9.5px;color:rgba(255,255,255,0.4);margin-top:2px}
+
+/* IA */
+.ia-chat{background:var(--negro);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.ia-title{font-family:'Syne',sans-serif;color:white;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.ia-badge{background:var(--rojo);color:white;font-size:9px;font-weight:700;padding:2px 6px;border-radius:20px;letter-spacing:0.3px}
+.ia-sub{color:rgba(255,255,255,0.4);font-size:11.5px;margin-bottom:9px}
+.ia-input-row{display:flex;gap:7px}
+.ia-input{flex:1;border:none;border-radius:var(--r-sm);padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;background:rgba(255,255,255,0.09);color:white}
+.ia-input::placeholder{color:rgba(255,255,255,0.3)}
+.ia-input:focus{background:rgba(255,255,255,0.14)}
+.ia-btn{background:var(--rojo);color:white;border:none;border-radius:var(--r-sm);padding:9px 14px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.ia-resp{background:rgba(255,255,255,0.07);border-radius:var(--r-sm);padding:11px 13px;margin-top:9px;color:rgba(255,255,255,0.82);font-size:12.5px;line-height:1.75;display:none}
+.ia-resp.show{display:block}
+.ia-load{color:rgba(255,255,255,0.4);font-size:12px;margin-top:7px;display:none;align-items:center;gap:6px}
+.ia-load.show{display:flex}
+.spinner{width:13px;height:13px;border:2px solid rgba(255,255,255,0.15);border-top-color:var(--rojo);border-radius:50%;animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* FILTROS */
+.filtros{background:var(--blanco);border:1px solid var(--gris-borde);border-radius:var(--r);padding:11px 12px;margin-bottom:11px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.filtros input,.filtros select{border:1.5px solid var(--gris-borde);border-radius:var(--r-sm);padding:8px 10px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;background:var(--gris-bg)}
+.filtros input{flex:1;min-width:140px}
+.filtros input:focus,.filtros select:focus{border-color:var(--rojo);background:white}
+
+/* OFERTA CARD */
+.feed{display:flex;flex-direction:column;gap:9px}
+.oferta-card{background:var(--blanco);border:1px solid var(--gris-borde);border-radius:var(--r);overflow:hidden;transition:box-shadow 0.2s}
+.oferta-card:hover{box-shadow:var(--sombra)}
+.oferta-head{padding:13px 13px 9px;display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
+.oferta-info{flex:1;min-width:0}
+.oferta-badges{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.oferta-producto{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;line-height:1.25}
+.oferta-meta{font-size:11.5px;color:var(--gris-texto);margin-top:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.5}
+.oferta-local{font-weight:600;color:var(--negro)}
+.oferta-cat{background:var(--gris-bg);border-radius:20px;padding:1px 7px;font-size:10.5px;font-weight:500;color:var(--gris-texto)}
+.oferta-desc{font-size:12px;color:var(--gris-texto);margin-top:5px;line-height:1.6}
+.oferta-precio-wrap{text-align:right;flex-shrink:0}
+.oferta-precio{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--verde);line-height:1}
+.oferta-precio-ref{font-size:11.5px;color:var(--gris-texto);text-decoration:line-through;margin-top:1px}
+.oferta-ahorro{font-size:10.5px;color:var(--verde);font-weight:700;margin-top:1px}
+
+/* STOCK */
+.stock-sec{padding:7px 13px;border-top:1px solid var(--gris-bg)}
+.stock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.stock-label{font-size:11px;color:var(--gris-texto)}
+.stock-counts{font-size:11.5px;font-weight:700}
+.count-yes{color:var(--verde)}.count-no{color:var(--rojo)}
+.stock-progress{width:100%;height:4px;background:var(--gris-borde);border-radius:4px;overflow:hidden}
+.stock-fill{height:100%;background:linear-gradient(90deg,var(--verde),#48c87a);border-radius:4px;transition:width 0.4s}
+
+/* ACCIONES */
+.oferta-acc{padding:8px 13px;border-top:1px solid var(--gris-bg);display:flex;gap:6px}
+.btn-si{flex:1;padding:8px 8px;border-radius:var(--r-sm);border:1px solid #A8DFBE;background:var(--verde-light);color:var(--verde);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s}
+.btn-si:hover{background:#c5ebd4}
+.btn-no{flex:1;padding:8px 8px;border-radius:var(--r-sm);border:1px solid #F8BABA;background:var(--rojo-light);color:var(--rojo);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:background 0.15s}
+.btn-no:hover{background:#f9caca}
+.btn-sm{background:white;border:1px solid var(--gris-borde);color:var(--gris-texto);border-radius:var(--r-sm);padding:8px 9px;font-size:12.5px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+.btn-sm:hover{background:var(--gris-bg);color:var(--negro)}
+
+/* BADGES */
+.estado-badge{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:700}
+.badge-disponible{background:var(--verde-light);color:var(--verde)}
+.badge-dudoso{background:var(--amarillo-light);color:#8a5e00}
+.badge-agotado{background:var(--rojo-light);color:var(--rojo)}
+.dot{width:4px;height:4px;border-radius:50%;background:currentColor}
+.ev-badge{background:var(--amarillo-light);border:1px solid #F9D87A;color:#8a5e00;border-radius:20px;padding:2px 7px;font-size:10px;font-weight:600}
+
+/* COMENTARIOS */
+.cmts-wrap{border-top:1px solid var(--gris-bg);padding:9px 13px;display:none;background:var(--gris-bg)}
+.cmts-wrap.open{display:block}
+.cmt{background:white;border-radius:var(--r-sm);padding:8px 10px;margin-bottom:6px;font-size:12.5px;border:1px solid var(--gris-borde)}
+.cmt-user{font-weight:600;font-size:11px;color:var(--gris-texto);margin-bottom:2px}
+.cmt-form{display:flex;gap:6px;margin-top:7px}
+.cmt-form input{flex:1;border:1px solid var(--gris-borde);border-radius:var(--r-sm);padding:7px 10px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;background:white}
+.cmt-form input:focus{border-color:var(--rojo)}
+.btn-send{background:var(--rojo);color:white;border:none;border-radius:var(--r-sm);padding:7px 13px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+
+/* FORM PUBLICAR */
+.form-card{background:white;border:1px solid var(--gris-borde);border-radius:var(--r);padding:18px}
+.form-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:3px}
+.form-sub{font-size:12.5px;color:var(--gris-texto);margin-bottom:16px;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg.full{grid-column:1/-1}
+.flabel{font-size:12px;font-weight:600;color:var(--negro)}
+.finput,.fselect,.ftextarea{border:1.5px solid var(--gris-borde);border-radius:var(--r-sm);padding:10px 11px;font-family:'DM Sans',sans-serif;font-size:13.5px;outline:none;transition:border-color 0.2s;background:white;width:100%}
+.finput:focus,.fselect:focus,.ftextarea:focus{border-color:var(--rojo)}
+.ftextarea{resize:vertical;min-height:110px}
+.fhint{font-size:11px;color:var(--gris-texto)}
+.upload-zone{border:2px dashed var(--gris-borde);border-radius:var(--r-sm);padding:16px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--gris-bg)}
+.upload-zone:hover{border-color:var(--rojo);background:var(--rojo-light)}
+.upload-zone p{font-size:12px;color:var(--gris-texto);margin-top:4px;line-height:1.5}
+.upload-preview{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.preview-img{width:62px;height:62px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--gris-borde)}
+.aviso-legal{background:var(--amarillo-light);border:1px solid #F4D98A;border-radius:var(--r-sm);padding:10px 12px;font-size:11.5px;color:#6b4800;margin-top:11px;display:flex;gap:7px;align-items:flex-start;line-height:1.5}
+.tyc-wrap{display:flex;align-items:flex-start;gap:9px;background:var(--gris-bg);border-radius:var(--r-sm);padding:10px 12px;margin-top:10px;cursor:pointer;border:1px solid var(--gris-borde)}
+.tyc-wrap input[type=checkbox]{margin-top:2px;flex-shrink:0;width:15px;height:15px;cursor:pointer;accent-color:var(--rojo)}
+.tyc-text{font-size:11.5px;color:var(--gris-texto);line-height:1.55}
+.tyc-link{color:var(--rojo);text-decoration:underline;cursor:pointer;font-weight:600}
+.btn-pub{background:var(--rojo);color:white;border:none;border-radius:var(--r-sm);padding:13px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:100%;margin-top:14px;transition:background 0.2s,transform 0.1s;letter-spacing:-0.2px}
+.btn-pub:hover{background:var(--rojo-dark)}
+.btn-pub:active{transform:scale(0.98)}
+
+/* TEXTAREA EXPRESIÓN LIBRE */
+.expresion-wrap{background:var(--gris-bg);border-radius:var(--r-sm);border:1.5px solid var(--gris-borde);overflow:hidden;margin-top:4px}
+.expresion-tabs{display:flex;border-bottom:1px solid var(--gris-borde)}
+.etab{flex:1;background:none;border:none;padding:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--gris-texto);cursor:pointer;transition:all 0.15s}
+.etab.active{background:white;color:var(--rojo);font-weight:700}
+.expresion-wrap textarea{width:100%;border:none;padding:11px 12px;font-family:'DM Sans',sans-serif;font-size:13.5px;resize:vertical;min-height:120px;outline:none;background:white;line-height:1.65}
+.etemplates{padding:10px;display:none;flex-wrap:wrap;gap:7px;background:white}
+.etemplates.show{display:flex}
+.etemplate-btn{background:var(--gris-bg);border:1px solid var(--gris-borde);border-radius:20px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--gris-texto);transition:all 0.15s;text-align:left}
+.etemplate-btn:hover{background:var(--rojo-light);border-color:#F8BABA;color:var(--rojo)}
+.char-count{font-size:11px;color:var(--gris-texto);text-align:right;padding:4px 10px 7px;background:white}
+
+/* NEGOCIOS */
+.neg-card{background:white;border:1px solid var(--gris-borde);border-radius:var(--r);padding:13px;margin-bottom:9px;transition:box-shadow 0.2s}
+.neg-card:hover{box-shadow:var(--sombra)}
+.neg-head{display:flex;align-items:flex-start;gap:10px}
+.neg-avatar{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.neg-nombre{font-family:'Syne',sans-serif;font-size:14px;font-weight:700}
+.neg-dir{font-size:11.5px;color:var(--gris-texto);margin-top:1px}
+.neg-score{margin-left:auto;text-align:right;flex-shrink:0}
+.score-num{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;line-height:1}
+.score-verde{color:var(--verde)}.score-rojo{color:var(--rojo)}.score-amarillo{color:var(--amarillo)}
+.score-label{font-size:10px;color:var(--gris-texto)}
+.neg-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{background:var(--gris-bg);border-radius:20px;padding:2px 8px;font-size:11px;color:var(--gris-texto);font-weight:500}
+.tag-r{background:var(--rojo-light);color:var(--rojo)}
+.tag-v{background:var(--verde-light);color:var(--verde)}
+.rep-bar{margin-top:8px;display:flex;align-items:center;gap:7px}
+.rep-track{flex:1;height:5px;background:var(--gris-borde);border-radius:5px;overflow:hidden;position:relative}
+.rep-fill{height:100%;border-radius:5px;transition:width 0.5s}
+.rep-pos{background:var(--verde)}.rep-neg{background:var(--rojo);position:absolute;right:0;top:0}
+.rep-txt{font-size:10.5px;color:var(--gris-texto);white-space:nowrap;font-weight:600}
+.neg-acc{display:flex;gap:6px;margin-top:10px;border-top:1px solid var(--gris-bg);padding-top:9px}
+.btn-funa{flex:1;background:var(--rojo-light);border:1px solid #F8BABA;color:var(--rojo);border-radius:var(--r-sm);padding:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-like{flex:1;background:var(--verde-light);border:1px solid #A8DFBE;color:var(--verde);border-radius:var(--r-sm);padding:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-ver{background:white;border:1px solid var(--gris-borde);color:var(--gris-texto);border-radius:var(--r-sm);padding:8px 10px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+.den-panel{display:none;background:var(--gris-bg);border-radius:var(--r-sm);padding:10px;margin-top:8px}
+.den-panel.open{display:block}
+.den-item{background:white;border-radius:var(--r-sm);padding:9px 10px;margin-bottom:7px;border-left:3px solid var(--rojo);font-size:12px;border:1px solid var(--gris-borde);border-left:3px solid var(--rojo)}
+.den-user{font-weight:600;font-size:10.5px;color:var(--gris-texto);margin-bottom:2px}
+.den-form{background:white;border:1px dashed var(--gris-borde);border-radius:var(--r-sm);padding:10px;margin-top:7px}
+.den-form textarea{width:100%;border:1px solid var(--gris-borde);border-radius:6px;padding:8px;font-family:'DM Sans',sans-serif;font-size:13px;resize:none;outline:none;min-height:60px}
+.den-form textarea:focus{border-color:var(--rojo)}
+
+/* RANKING */
+.pts-info{background:var(--negro);border-radius:var(--r);padding:14px;margin-bottom:14px;color:white;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pt-item{display:flex;align-items:center;gap:8px}
+.pt-icon{background:rgba(255,255,255,0.08);border-radius:7px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.pt-val{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--rojo)}
+.pt-desc{font-size:10.5px;color:rgba(255,255,255,0.45)}
+.rank-card{background:white;border:1px solid var(--gris-borde);border-radius:var(--r);margin-bottom:7px;display:flex;align-items:center;gap:11px;padding:12px 13px;transition:box-shadow 0.2s}
+.rank-card:hover{box-shadow:var(--sombra)}
+.rank-pos{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--gris-borde);width:26px;text-align:center;flex-shrink:0}
+.rank-pos.top1{color:#F4A60A}.rank-pos.top2{color:#9EA3A8}.rank-pos.top3{color:#C07941}
+.rank-av{width:40px;height:40px;border-radius:50%;background:var(--gris-bg);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;flex-shrink:0}
+.rank-info{flex:1;min-width:0}
+.rank-nombre{font-weight:600;font-size:13px}
+.rank-stats{font-size:11px;color:var(--gris-texto);margin-top:1px}
+.rank-pts{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--rojo)}
+.rank-med{display:flex;gap:2px;margin-top:3px}
+
+/* PREMIUM */
+.premium-banner{background:linear-gradient(135deg,#1A1916 55%,#2a1a08 100%);border-radius:var(--r);padding:18px;margin-bottom:12px;color:white;border:1.5px solid rgba(244,166,10,0.22)}
+.prem-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#F4A60A;margin-bottom:2px}
+.prem-sub{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:12px}
+.plan-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r-sm);padding:13px;margin-bottom:9px}
+.plan-card.dest{border-color:#F4A60A;background:rgba(244,166,10,0.07)}
+.plan-nombre{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:white;margin-bottom:2px}
+.plan-precio{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:#F4A60A;line-height:1}
+.plan-precio span{font-size:11.5px;font-weight:400;color:rgba(255,255,255,0.4)}
+.plan-feats{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.plan-feat{font-size:11.5px;color:rgba(255,255,255,0.6)}
+.btn-plan{background:#F4A60A;color:#1A1916;border:none;border-radius:var(--r-sm);padding:10px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin-top:7px;width:100%}
+.btn-plan:hover{background:#e09800}
+.plan-badge{background:#F4A60A;color:#1A1916;font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px;display:inline-block;margin-bottom:5px}
+
+/* PERFIL */
+.perfil-card{background:white;border:1px solid var(--gris-borde);border-radius:var(--r);padding:18px;margin-bottom:11px}
+.perfil-av-wrap{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.perfil-av{width:60px;height:60px;border-radius:50%;background:var(--negro);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--rojo);flex-shrink:0}
+.perfil-nombre{font-family:'Syne',sans-serif;font-size:17px;font-weight:700}
+.perfil-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.ps{background:var(--gris-bg);border-radius:var(--r-sm);padding:10px;text-align:center}
+.ps-num{font-family:'Syne',sans-serif;font-size:19px;font-weight:800;color:var(--rojo);line-height:1}
+.ps-label{font-size:10.5px;color:var(--gris-texto);margin-top:2px}
+
+/* TOAST */
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--negro);color:white;padding:10px 16px;border-radius:30px;font-size:13px;font-weight:500;z-index:999;opacity:0;transition:all 0.3s ease;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.3);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:white;border-radius:var(--r-lg) var(--r-lg) 0 0;padding:18px;width:100%;max-width:700px;max-height:92vh;overflow-y:auto;animation:slideUp 0.28s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:34px;height:4px;background:var(--gris-borde);border-radius:4px;margin:0 auto 14px}
+.modal-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:3px}
+.modal-sub{font-size:12px;color:var(--gris-texto);margin-bottom:12px}
+.modal-close{float:right;background:var(--gris-bg);border:none;border-radius:50%;width:27px;height:27px;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+
+/* EMPTY */
+.empty{text-align:center;padding:34px 18px;color:var(--gris-texto);font-size:13px}
+.empty-icon{font-size:32px;margin-bottom:8px}
+
+/* TYC */
+.tyc-content{font-size:12px;color:var(--gris-texto);line-height:1.75;max-height:370px;overflow-y:auto}
+.tyc-content h3{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--negro);margin:11px 0 2px}
+
+/* STRIPE */
+.stripe-header{background:var(--negro);padding:15px 17px;display:flex;align-items:center;justify-content:space-between}
+
+/* INSTALL BANNERS */
+.install-banner{position:fixed;bottom:86px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--negro);color:white;border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:11px;box-shadow:0 4px 24px rgba(0,0,0,0.35);z-index:300;transition:transform 0.4s ease;width:calc(100% - 24px);max-width:460px}
+
+@media(max-width:480px){
+  .hero-band{flex-direction:column;gap:11px}
+  .stats-row{justify-content:space-around;width:100%}
+  .form-grid{grid-template-columns:1fr}
+  .pts-info{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">⚖️ Mercado Justo <span class="logo-badge">BETA</span></div>
+    <button class="btn-perfil" onclick="irA('perfil')">
+      <span id="hav">👤</span><span id="huser">Mi Perfil</span>
+    </button>
+  </div>
+</header>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal" onclick="cerrarModal(event)">
+  <div class="modal-box" id="modal-box"></div>
+</div>
+
+<main class="main">
+
+<!-- ═══════════ OFERTAS ═══════════ -->
+<section class="section active" id="sec-ofertas">
+  <div class="hero-band">
+    <div>
+      <h1>Precios reales.<br>Comunidad real.</h1>
+      <p>Publicados por vecinos como tú,<br>actualizados al minuto.</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num" id="st-of">0</div><div class="stat-label">ofertas</div></div>
+      <div class="stat-item"><div class="stat-num" id="st-us">0</div><div class="stat-label">vecinos</div></div>
+      <div class="stat-item"><div class="stat-num" id="st-ah">$0</div><div class="stat-label">ahorrados</div></div>
+    </div>
+  </div>
+
+  <div class="ia-chat">
+    <div class="ia-title">🤖 Asistente <span class="ia-badge">IA</span></div>
+    <div class="ia-sub">Pregúntame dónde conviene comprar o qué negocios evitar.</div>
+    <div class="ia-input-row">
+      <input class="ia-input" id="ia-q" placeholder="ej: ¿Dónde comprar aceite barato?" onkeydown="if(event.key==='Enter')preguntarIA()">
+      <button class="ia-btn" onclick="preguntarIA()">Preguntar</button>
+    </div>
+    <div class="ia-load" id="ia-load"><div class="spinner"></div>Consultando IA...</div>
+    <div class="ia-resp" id="ia-resp"></div>
+  </div>
+
+  <div class="filtros">
+    <input type="text" id="f-buscar" placeholder="🔍 Buscar producto, local..." oninput="renderFeed()">
+    <select id="f-comuna" onchange="renderFeed()">
+      <option value="">Todas las comunas</option>
+    </select>
+    <select id="f-cat" onchange="renderFeed()">
+      <option value="">Todas las categorías</option>
+    </select>
+    <select id="f-estado" onchange="renderFeed()">
+      <option value="">Todo estado</option>
+      <option value="disponible">✅ Disponible</option>
+      <option value="dudoso">⚠️ Dudoso</option>
+      <option value="agotado">❌ Agotado</option>
+    </select>
+  </div>
+
+  <div class="feed" id="feed"></div>
+</section>
+
+<!-- ═══════════ PUBLICAR ═══════════ -->
+<section class="section" id="sec-publicar">
+  <div class="form-card">
+    <div class="form-title">📸 Publicar Oferta</div>
+    <div class="form-sub">Comparte lo que encontraste. La comunidad te lo agradecerá con puntos.</div>
+    <div class="form-grid">
+      <div class="fg full">
+        <label class="flabel">Producto o servicio *</label>
+        <input class="finput" id="p-prod" placeholder="ej: Aceite Chef 1L, Neumáticos 185/65...">
+      </div>
+      <div class="fg">
+        <label class="flabel">Precio ofertado * ($)</label>
+        <input class="finput" id="p-precio" type="number" placeholder="ej: 1490">
+        <span class="fhint">En pesos chilenos</span>
+      </div>
+      <div class="fg">
+        <label class="flabel">Precio normal / referencia ($)</label>
+        <input class="finput" id="p-pref" type="number" placeholder="ej: 2190">
+      </div>
+      <div class="fg">
+        <label class="flabel">Local o negocio *</label>
+        <input class="finput" id="p-local" placeholder="ej: Jumbo, Taller El Gato...">
+      </div>
+      <div class="fg">
+        <label class="flabel">Categoría *</label>
+        <select class="fselect" id="p-cat">
+          <option value="">Seleccionar...</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="flabel">Comuna *</label>
+        <select class="fselect" id="p-comuna">
+          <option value="">Seleccionar...</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="flabel">Dirección (opcional)</label>
+        <input class="finput" id="p-dir" placeholder="ej: Av. Grecia 1234">
+      </div>
+
+      <!-- ÁREA DE EXPRESIÓN LIBRE -->
+      <div class="fg full">
+        <label class="flabel">Cuéntanos más — Descripción libre *</label>
+        <div class="expresion-wrap">
+          <div class="expresion-tabs">
+            <button class="etab active" onclick="cambiarEtab('escribir',this)">✏️ Escribir</button>
+            <button class="etab" onclick="cambiarEtab('plantillas',this)">⚡ Plantillas rápidas</button>
+          </div>
+          <textarea id="p-desc" class="ftextarea" style="border:none;border-radius:0;min-height:120px" placeholder="Aquí puedes escribir TODO lo que quieras: condiciones de la oferta, detalles del producto, advertencias, contexto, experiencia personal, quién te atendió, cuánto duró la oferta, si hay que llevar bolsa, si aceptan tarjeta, lo que sea. Mientras más detalles, más útil es para la comunidad." oninput="contarChars()" maxlength="2000"></textarea>
+          <div id="etemplates" class="etemplates">
+            <button class="etemplate-btn" onclick="usarPlantilla('Solo disponible hasta el [DÍA]. Quedan pocas unidades.')">⏰ Oferta con fecha límite</button>
+            <button class="etemplate-btn" onclick="usarPlantilla('El precio es con tarjeta de débito/crédito del local. En efectivo puede ser diferente.')">💳 Precio con tarjeta</button>
+            <button class="etemplate-btn" onclick="usarPlantilla('El producto está en la sección [SECCIÓN]. Preguntar por [NOMBRE] en caja.')">📍 Dónde encontrarlo</button>
+            <button class="etemplate-btn" onclick="usarPlantilla('Verificado personalmente el [FECHA]. Llegué a las [HORA] y había stock.')">✅ Verificado en persona</button>
+            <button class="etemplate-btn" onclick="usarPlantilla('Ojo: el precio del letrero no coincide con lo que cobran en caja. Exijan que respeten el precio exhibido.')">⚠️ Alerta precio incorrecto</button>
+            <button class="etemplate-btn" onclick="usarPlantilla('El servicio fue excelente. El técnico/mecánico es honesto, da boleta y explica todo antes de cobrar.')">🌟 Servicio honesto</button>
+            <button class="etemplate-btn" onclick="usarPlantilla('Cuidado con este local: cobran diferente según cómo pagas. Pide siempre boleta.')">🚨 Advertencia al cliente</button>
+            <button class="etemplate-btn" onclick="usarPlantilla('Producto importado, tiene garantía de [X] meses. Revisar fecha de vencimiento.')">📦 Info del producto</button>
+          </div>
+          <div class="char-count"><span id="char-cnt">0</span>/2000 caracteres</div>
+        </div>
+      </div>
+
+      <div class="fg full">
+        <label class="flabel">📎 Evidencia — foto de boleta o precio (recomendado, +8 pts)</label>
+        <div class="upload-zone" onclick="document.getElementById('file-inp').click()">
+          <div style="font-size:24px">📷</div>
+          <p>Toca para subir foto.<br>Con evidencia tu publicación tiene más credibilidad.</p>
+        </div>
+        <input type="file" id="file-inp" accept="image/*" multiple style="display:none" onchange="previewImgs(event)">
+        <div class="upload-preview" id="up-preview"></div>
+      </div>
+    </div>
+
+    <div class="aviso-legal">⚠️<div><strong>Importante:</strong> Solo publica info que hayas visto personalmente. Publicaciones falsas pueden ser reportadas y eliminadas.</div></div>
+
+    <label class="tyc-wrap">
+      <input type="checkbox" id="acepto-tyc">
+      <div class="tyc-text">Declaro que esta información es <strong>veraz y de mi conocimiento personal</strong>. Acepto los <span class="tyc-link" onclick="abrirTyC(event)">Términos y Condiciones</span> y soy el responsable del contenido que publico.</div>
+    </label>
+
+    <button class="btn-pub" onclick="publicarOferta()">✅ Publicar en la comunidad</button>
+  </div>
+</section>
+
+<!-- ═══════════ NEGOCIOS ═══════════ -->
+<section class="section" id="sec-negocios">
+  <div style="display:flex;gap:8px;margin-bottom:11px;flex-wrap:wrap">
+    <input type="text" style="flex:1;min-width:140px;border:1.5px solid var(--gris-borde);border-radius:var(--r-sm);padding:9px 12px;font-size:13px;font-family:'DM Sans',sans-serif;outline:none;background:white" placeholder="🔍 Buscar negocio..." id="bn-buscar" oninput="renderNegocios()">
+    <select id="bn-comuna" style="border:1.5px solid var(--gris-borde);border-radius:var(--r-sm);padding:9px 10px;font-family:'DM Sans',sans-serif;font-size:12.5px;outline:none;background:white" onchange="renderNegocios()">
+      <option value="">Todas las comunas</option>
+    </select>
+    <select id="bn-tipo" style="border:1.5px solid var(--gris-borde);border-radius:var(--r-sm);padding:9px 10px;font-family:'DM Sans',sans-serif;font-size:12.5px;outline:none;background:white" onchange="renderNegocios()">
+      <option value="">Todos los tipos</option>
+    </select>
+  </div>
+  <div id="lista-negocios"></div>
+  <button class="btn-pub" style="margin-top:2px" onclick="abrirNuevoNegocio()">➕ Agregar negocio</button>
+</section>
+
+<!-- ═══════════ RANKING ═══════════ -->
+<section class="section" id="sec-reputacion">
+  <div class="pts-info">
+    <div class="pt-item"><div class="pt-icon">📢</div><div><div class="pt-val">+10 pts</div><div class="pt-desc">Publicar</div></div></div>
+    <div class="pt-item"><div class="pt-icon">📎</div><div><div class="pt-val">+8 pts</div><div class="pt-desc">Con evidencia</div></div></div>
+    <div class="pt-item"><div class="pt-icon">✅</div><div><div class="pt-val">+5 pts</div><div class="pt-desc">Confirmar</div></div></div>
+    <div class="pt-item"><div class="pt-icon">🏪</div><div><div class="pt-val">+6 pts</div><div class="pt-desc">Funar negocio</div></div></div>
+    <div class="pt-item"><div class="pt-icon">❌</div><div><div class="pt-val">+3 pts</div><div class="pt-desc">Rpt. agotado</div></div></div>
+    <div class="pt-item"><div class="pt-icon">💬</div><div><div class="pt-val">+2 pts</div><div class="pt-desc">Comentar</div></div></div>
+  </div>
+  <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:12px">🏆 Top Colaboradores</div>
+  <div id="lista-ranking"></div>
+</section>
+
+<!-- ═══════════ PREMIUM ═══════════ -->
+<section class="section" id="sec-premium">
+  <div id="stripe-planes">
+    <div class="premium-banner">
+      <div class="prem-title">⭐ Mercado Justo Premium</div>
+      <div class="prem-sub">Elige tu plan. Acepta Visa, Mastercard y débito.</div>
+      <div class="plan-card">
+        <div class="plan-nombre">Gratis</div>
+        <div class="plan-precio">$0 <span>/siempre</span></div>
+        <div class="plan-feats">
+          <div class="plan-feat">✅ Ver todas las ofertas</div>
+          <div class="plan-feat">✅ Publicar hasta 3/mes</div>
+          <div class="plan-feat">❌ Sin destacado</div>
+        </div>
+        <button class="btn-plan" style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.35);cursor:default">Plan actual</button>
+      </div>
+      <div class="plan-card dest">
+        <div class="plan-badge">MÁS POPULAR</div>
+        <div class="plan-nombre">Colaborador Pro</div>
+        <div class="plan-precio">$2.990 <span>/mes</span></div>
+        <div class="plan-feats">
+          <div class="plan-feat">✅ Publicaciones ilimitadas</div>
+          <div class="plan-feat">✅ Ofertas destacadas en el feed</div>
+          <div class="plan-feat">✅ Badge ✓ Veedor Verificado</div>
+          <div class="plan-feat">✅ Estadísticas de tus publicaciones</div>
+          <div class="plan-feat">✅ Cancela cuando quieras</div>
+        </div>
+        <button class="btn-plan" onclick="iniciarCheckout('pro')">Suscribirme →</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-nombre">Negocio Honesto</div>
+        <div class="plan-precio">$9.990 <span>/mes</span></div>
+        <div class="plan-feats">
+          <div class="plan-feat">✅ Perfil verificado oficial</div>
+          <div class="plan-feat">✅ Primero en búsquedas</div>
+          <div class="plan-feat">✅ Responder denuncias públicamente</div>
+          <div class="plan-feat">✅ Panel de reputación avanzado</div>
+        </div>
+        <button class="btn-plan" onclick="iniciarCheckout('negocio')">Contratar →</button>
+      </div>
+      <div style="font-size:10.5px;color:rgba(255,255,255,0.2);text-align:center;margin-top:4px">🔒 Pagos procesados por Stripe · Encriptación SSL</div>
+    </div>
+  </div>
+
+  <div id="stripe-pago" style="display:none">
+    <div style="background:white;border:1px solid var(--gris-borde);border-radius:var(--r);overflow:hidden">
+      <div class="stripe-header">
+        <div><div style="color:white;font-family:'Syne',sans-serif;font-size:14px;font-weight:700" id="s-titulo">Plan Pro</div><div style="color:rgba(255,255,255,0.45);font-size:12px" id="s-precio">$2.990 / mes</div></div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:7px;padding:5px 10px;display:flex;align-items:center;gap:5px"><span style="font-size:14px">🔒</span><span style="color:rgba(255,255,255,0.6);font-size:11.5px;font-weight:600">Stripe Secure</span></div>
+      </div>
+      <div style="padding:16px">
+        <div class="fg" style="margin-bottom:10px"><label class="flabel">Correo electrónico</label><input class="finput" id="s-email" type="email" placeholder="tucorreo@email.com"></div>
+        <div class="fg" style="margin-bottom:10px">
+          <label class="flabel">Número de tarjeta</label>
+          <div style="position:relative"><input class="finput" id="s-card" placeholder="1234 5678 9012 3456" maxlength="19" oninput="fmtCard(this)" style="padding-right:44px"><span style="position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:16px" id="card-brand">💳</span></div>
+          <span class="fhint">Modo prueba: usa 4242 4242 4242 4242</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div class="fg"><label class="flabel">Vencimiento</label><input class="finput" id="s-exp" placeholder="MM / AA" maxlength="7" oninput="fmtExp(this)"></div>
+          <div class="fg"><label class="flabel">CVC</label><input class="finput" id="s-cvc" placeholder="123" maxlength="4" type="password"></div>
+        </div>
+        <div class="fg" style="margin-bottom:13px"><label class="flabel">Nombre en la tarjeta</label><input class="finput" id="s-nombre" placeholder="Como aparece en la tarjeta"></div>
+        <div style="background:var(--gris-bg);border-radius:var(--r-sm);padding:10px 12px;margin-bottom:13px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px"><span id="res-plan" style="color:var(--gris-texto)">Plan Pro</span><span id="res-precio" style="font-weight:600">$2.990</span></div>
+          <div style="border-top:1px solid var(--gris-borde);padding-top:6px;display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>Total hoy</span><span id="res-total" style="color:var(--verde)">$2.990 CLP</span></div>
+        </div>
+        <button class="btn-pub" id="btn-pagar" onclick="procesarPago()" style="margin-top:0">🔒 Pagar y activar</button>
+        <button onclick="document.getElementById('stripe-pago').style.display='none';document.getElementById('stripe-planes').style.display='block'" style="background:none;border:none;color:var(--gris-texto);font-size:12.5px;cursor:pointer;margin-top:9px;display:block;width:100%;text-align:center">← Volver a los planes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="stripe-exito" style="display:none">
+    <div style="background:white;border:1px solid var(--gris-borde);border-radius:var(--r);padding:34px 18px;text-align:center">
+      <div style="font-size:46px;margin-bottom:9px">🎉</div>
+      <div style="font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:4px">¡Suscripción activada!</div>
+      <div style="font-size:13px;color:var(--gris-texto);margin-bottom:16px;line-height:1.6" id="exito-desc"></div>
+      <div style="background:var(--verde-light);border:1px solid #A8DFBE;border-radius:var(--r-sm);padding:12px;margin-bottom:14px;text-align:left">
+        <div style="font-weight:700;font-size:12.5px;color:var(--verde);margin-bottom:3px">✅ ¿Qué pasa ahora?</div>
+        <div style="font-size:12px;color:var(--gris-texto);line-height:1.7" id="exito-items"></div>
+      </div>
+      <button class="btn-pub" onclick="volverFeed()">Ir al feed →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PERFIL ═══════════ -->
+<section class="section" id="sec-perfil">
+  <div class="perfil-card">
+    <div class="perfil-av-wrap">
+      <div class="perfil-av" id="pav">?</div>
+      <div>
+        <div class="perfil-nombre" id="pnombre">Sin nombre</div>
+        <div style="font-size:12px;color:var(--gris-texto);margin-top:2px" id="pnivel">Nivel: Nuevo colaborador</div>
+        <div style="font-size:11.5px;color:var(--amarillo);margin-top:2px;font-weight:600" id="pprem"></div>
+      </div>
+    </div>
+    <div class="perfil-stats">
+      <div class="ps"><div class="ps-num" id="ps-pts">0</div><div class="ps-label">puntos</div></div>
+      <div class="ps"><div class="ps-num" id="ps-pubs">0</div><div class="ps-label">publicaciones</div></div>
+      <div class="ps"><div class="ps-num" id="ps-confs">0</div><div class="ps-label">confirmaciones</div></div>
+    </div>
+    <div class="fg" style="margin-bottom:10px"><label class="flabel">Tu nombre o apodo</label><input class="finput" id="inp-nombre" placeholder="ej: MarioPeñaflor, ElCazaPrecios..."></div>
+    <div class="fg" style="margin-bottom:10px"><label class="flabel">Tu comuna</label>
+      <select class="fselect" id="inp-comuna"><option value="">Seleccionar...</option></select>
+    </div>
+    <button class="btn-pub" onclick="guardarPerfil()">💾 Guardar perfil</button>
+  </div>
+  <div class="form-card">
+    <div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:11px">📋 Mis publicaciones</div>
+    <div id="mis-pubs"></div>
+  </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-btn active" id="bnav-ofertas" onclick="irA('ofertas')"><span class="bnav-icon">🏷️</span><span class="bnav-label">Ofertas</span></button>
+  <button class="bnav-btn" id="bnav-publicar" onclick="irA('publicar')"><span class="bnav-icon">➕</span><span class="bnav-label">Publicar</span></button>
+  <button class="bnav-btn" id="bnav-negocios" onclick="irA('negocios')"><span class="bnav-icon">🏪</span><span class="bnav-label">Negocios</span></button>
+  <button class="bnav-btn" id="bnav-reputacion" onclick="irA('reputacion')"><span class="bnav-icon">🏆</span><span class="bnav-label">Ranking</span></button>
+  <button class="bnav-btn" id="bnav-premium" onclick="irA('premium')"><span class="bnav-icon">⭐</span><span class="bnav-label">Premium</span></button>
+  <button class="bnav-btn" id="bnav-perfil" onclick="irA('perfil')"><span class="bnav-icon">👤</span><span class="bnav-label">Mi Cuenta</span></button>
+</nav>
+
+<!-- INSTALL BANNER Android -->
+<div id="ib-android" class="install-banner" style="transform:translateX(-50%) translateY(120px)">
+  <span style="font-size:26px">⚖️</span>
+  <div style="flex:1"><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px">Instalar Mercado Justo</div><div style="font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:1px">Accede sin internet · Sin App Store</div></div>
+  <button onclick="instalarApp()" style="background:var(--rojo);border:none;color:white;border-radius:7px;padding:8px 13px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap">Instalar</button>
+  <button onclick="ocultarBanners()" style="background:rgba(255,255,255,0.1);border:none;color:white;border-radius:50%;width:25px;height:25px;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0">✕</button>
+</div>
+
+<!-- INSTALL BANNER iOS -->
+<div id="ib-ios" class="install-banner" style="transform:translateX(-50%) translateY(120px);flex-direction:column;text-align:center;padding:14px">
+  <div style="font-size:20px;margin-bottom:5px">📲</div>
+  <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13.5px;margin-bottom:4px">Instalar en iPhone/iPad</div>
+  <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.65">1. Toca <strong style="color:white">Compartir</strong> (□↑) en Safari<br>2. Selecciona <strong style="color:white">"Añadir a pantalla de inicio"</strong></div>
+  <button onclick="ocultarBanners()" style="background:rgba(255,255,255,0.12);border:none;color:white;border-radius:7px;padding:7px 18px;font-family:'DM Sans',sans-serif;font-size:12.5px;cursor:pointer;margin-top:9px">Entendido</button>
+</div>
+
+<script>
+// ═══════════ DATOS ═══════════
+const COMUNAS_CHILE = [
+  "Alhué","Buin","Calera de Tango","Cerrillos","Cerro Navia","Colina","Conchalí","Curacaví","El Bosque","El Monte",
+  "Estación Central","Huechuraba","Independencia","La Cisterna","La Florida","La Granja","La Pintana","La Reina",
+  "Lampa","Las Condes","Lo Barnechea","Lo Espejo","Lo Prado","Macul","Maipú","María Pinto","Melipilla","Padre Hurtado",
+  "Paine","Peñaflor","Peñalolén","Pirque","Providencia","Pudahuel","Puente Alto","Quilicura","Quinta Normal",
+  "Recoleta","Renca","San Bernardo","San Joaquín","San José de Maipo","San Miguel","San Pedro","San Ramón",
+  "Santiago","Talagante","Vitacura",
+  // Resto de Chile
+  "Antofagasta","Arica","Calama","Chillán","Concepción","Copiapó","Coquimbo","Curicó","Iquique","La Serena",
+  "Linares","Los Ángeles","Osorno","Ovalle","Puerto Montt","Punta Arenas","Rancagua","San Antonio","Talca",
+  "Talcahuano","Temuco","Valdivia","Valparaíso","Viña del Mar","Otra comuna"
+];
+
+const CATEGORIAS = [
+  // ALIMENTACIÓN
+  "🥩 Carnicería / Frigorífico","🥦 Verdulería / Frutería","🍞 Panadería / Pastelería","🛒 Supermercado","🏪 Minimarket / Almacén",
+  "🐟 Pescadería","🧀 Lácteos y quesos","🌾 Dietética / Naturista","🍶 Botillería / Licorería","🧁 Confitería / Dulcería",
+  // SALUD Y FARMACIA
+  "💊 Farmacia / Droguería","🏥 Clínica / Hospital","🦷 Dentista / Clínica dental","👁️ Óptica","🌿 Herboristería / Naturista",
+  "🧴 Cosmética y cuidado personal","💉 Laboratorio clínico","🧬 Centro médico",
+  // AUTOMOTRIZ
+  "🔧 Taller mecánico","🛞 Neumáticos / Ruedas","🚗 Repuestera / Repuestos","⛽ Bencinera / Combustible",
+  "🎨 Pinturas y planchería","🚘 Lavado de autos","🔋 Electricista automotriz","🪟 Vidrios para autos",
+  // HOGAR Y CONSTRUCCIÓN
+  "🔨 Ferretería / Homecenter","🪑 Mueblería / Decoración","🏗️ Materiales de construcción","🪴 Jardinería / Plantas",
+  "🧹 Artículos de limpieza","💡 Electricista","🚿 Gasfíter / Plomero","🪞 Vidriería / Cristalería",
+  // TECNOLOGÍA
+  "📱 Celulares y accesorios","💻 Computadores y notebooks","🖨️ Impresoras y suministros","🎮 Videojuegos y consolas",
+  "📡 TV / Audio / Video","🔌 Electrodomésticos","🛠️ Servicio técnico computación","📷 Fotografía y video",
+  // ROPA Y CALZADO
+  "👕 Ropa adulto","👶 Ropa infantil","👟 Zapatería / Calzado","👔 Ropa trabajo / Uniformes","🧵 Mercería / Telas",
+  "🧥 Ropa deportiva","💍 Joyería / Bijutería","🎒 Bolsos y accesorios",
+  // SERVICIOS PROFESIONALES
+  "⚖️ Abogado / Notaría","📊 Contador / Asesoría tributaria","🏠 Corredor de propiedades","📐 Arquitecto / Diseñador",
+  "🚛 Flete / Mudanzas","🧽 Aseo / Limpieza a domicilio","👶 Jardín infantil / Guardería","📚 Clases / Academia",
+  // RESTAURANTES Y COMIDA
+  "🍽️ Restaurante","🍕 Pizzería / Comida rápida","🌮 Comida al paso","☕ Café / Cafetería","🍺 Bar / Pub",
+  "🥡 Delivery / Comida a domicilio","🌭 Fuente de soda","🍰 Salón de té",
+  // ANIMALES
+  "🐾 Veterinaria","🐶 Pet shop / Accesorios mascotas","🐕 Peluquería canina / Pet grooming",
+  // OTROS
+  "🎨 Imprentas / Fotocopiadora","✂️ Peluquería / Barbería","💅 Manicure / Belleza","🏋️ Gimnasio / Fitness",
+  "⛪ Servicio religioso","🎭 Entretenimiento / Eventos","📦 Tienda online / E-commerce","🔖 Otro"
+];
+
+const TIPOS_NEGOCIO = CATEGORIAS.map(c => c.split(' ').slice(1).join(' '));
+
+// ═══════════ ESTADO ═══════════
+const KEY = 'mj_v4';
+let E = cargarEstado();
+
+function estadoInicial() {
+  return {
+    ofertas: [
+      {id:1,producto:'Aceite Chef 1L',precio:1490,precioRef:2190,local:'Jumbo',dir:'Av. Manuel Antonio Matta 2000',comuna:'Quilicura',cat:'🛒 Supermercado',desc:'Bodega sector congelados. Solo hasta el domingo. Compré 3 unidades esta mañana y quedaban bastantes. El precio era $2.190 la semana pasada, bajó ayer. No necesita tarjeta del local.',user:'MarioPrecio',fecha:hace(2),si:8,no:1,comentarios:[{user:'LaChivi',texto:'¡Confirmo! Compré esta mañana.',fecha:hace(1)}],evidencia:true},
+      {id:2,producto:'Pastillas de freno Hyundai',precio:18900,precioRef:28000,local:'Repuestera Central',dir:'Av. Pedro Aguirre Cerda 556',comuna:'Estación Central',cat:'🚗 Repuestera / Repuestos',desc:'Sirve para Accent y Verna, marca Monroe. Llevar modelo exacto del auto. El vendedor se llama Carlos, muy buena atención. Aceptan transferencia. Dan boleta sin problema.',user:'TallerHonesto',fecha:hace(5),si:14,no:3,comentarios:[{user:'Carlitos_Auto',texto:'Perfectas. Mucho más baratas que el dealer.',fecha:hace(4)}],evidencia:true},
+      {id:3,producto:'Ibuprofen 400mg x100',precio:2300,precioRef:4500,local:'Farmacia Knop',dir:'Pedro de Valdivia Norte',comuna:'Providencia',cat:'💊 Farmacia / Droguería',desc:'Tienen bastante stock. Sin receta. Precio con descuento tarjeta débito. La cajera dice que la promo va hasta fin de mes. Precio normal es $4.500.',user:'NurseChile',fecha:hace(8),si:5,no:2,comentarios:[],evidencia:false},
+      {id:4,producto:'Alineación + balanceo 4 ruedas',precio:12000,precioRef:22000,local:'Taller Don Jorge',dir:'Av. Walker Martínez 1234',comuna:'La Florida',cat:'🔧 Taller mecánico',desc:'Jorge da boleta, no inventa problemas, y te explica todo antes de cobrar. Fui con mi Peugeot 208 y quedó perfecto. Tardó menos de 1 hora. Precio justo, nada de cobros extras sorpresa. 100% recomendado. Piden hora por WhatsApp.',user:'CommunityHero',fecha:hace(12),si:22,no:0,comentarios:[{user:'PatricioM',texto:'Fui ayer, excelente trato.',fecha:hace(10)},{user:'Lorena_Q',texto:'Mi marido quedó muy contento.',fecha:hace(8)}],evidencia:false}
+    ],
+    negocios: [
+      {id:1,nombre:'Taller Mecánico El Pillo',tipo:'🔧 Taller mecánico',dir:'Av. Departamental 4512',comuna:'San Joaquín',emoji:'🔧',likes:2,funas:18,denuncias:[{user:'Victor_S',texto:'Me dijeron que tenía el motor fundido. Fui a otro taller y solo era una manguera suelta. Me cobraron $80.000 por "diagnóstico". Una estafa total.',fecha:hace(3),evidencia:true},{user:'MarcelaP',texto:'Inventaron cambio de frenos. Los había cambiado hace 2 meses. No pidan cotización aquí.',fecha:hace(7),evidencia:false}]},
+      {id:2,nombre:'Taller Don Jorge',tipo:'🔧 Taller mecánico',dir:'Av. Walker Martínez 1234',comuna:'La Florida',emoji:'⭐',likes:45,funas:1,denuncias:[]},
+      {id:3,nombre:'Farmacia Sin Boleta',tipo:'💊 Farmacia / Droguería',dir:'Av. Grecia 890',comuna:'Macul',emoji:'💊',likes:3,funas:11,denuncias:[{user:'CamiMed',texto:'Cobran distinto con efectivo vs tarjeta. El precio del letrero no coincide con lo que cobran en caja. Siempre exijan boleta.',fecha:hace(14),evidencia:true}]}
+    ],
+    usuarios: [
+      {nombre:'MarioPrecio',pts:145,pubs:12,confs:8,medallas:['🏅','⭐','🔥']},
+      {nombre:'CommunityHero',pts:98,pubs:7,confs:15,medallas:['🏅','💪']},
+      {nombre:'TallerHonesto',pts:74,pubs:5,confs:9,medallas:['⭐']},
+      {nombre:'NurseChile',pts:61,pubs:4,confs:6,medallas:['💊']},
+      {nombre:'LaChivi',pts:43,pubs:2,confs:12,medallas:[]}
+    ],
+    perfil:{nombre:'',comuna:'',pts:0,pubs:0,confs:0,premium:null},
+    nextId:5
+  };
+}
+
+function cargarEstado(){try{const s=sessionStorage.getItem(KEY);return s?JSON.parse(s):estadoInicial()}catch{return estadoInicial()}}
+function save(){sessionStorage.setItem(KEY,JSON.stringify(E))}
+
+// ═══════════ POBLAR SELECTS ═══════════
+function poblarSelects(){
+  const selsComunas = ['f-comuna','p-comuna','bn-comuna','inp-comuna'];
+  const selsCat = ['f-cat','p-cat'];
+  const selsTipo = ['bn-tipo'];
+
+  selsComunas.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const firstOpt = el.options[0];
+    el.innerHTML = '';
+    el.appendChild(firstOpt || (() => { const o = document.createElement('option'); o.value=''; o.textContent = id==='p-comuna'?'Seleccionar...':'Todas las comunas'; return o; })());
+    COMUNAS_CHILE.forEach(c=>{ const o=document.createElement('option');o.value=c;o.textContent=c;el.appendChild(o); });
+  });
+
+  selsCat.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    const firstOpt = el.options[0];
+    el.innerHTML='';
+    el.appendChild(firstOpt || (() => { const o=document.createElement('option');o.value='';o.textContent=id==='p-cat'?'Seleccionar...':'Todas las categorías';return o;})());
+    CATEGORIAS.forEach(c=>{ const o=document.createElement('option');o.value=c;o.textContent=c;el.appendChild(o); });
+  });
+
+  selsTipo.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    el.innerHTML='<option value="">Todos los tipos</option>';
+    CATEGORIAS.forEach(c=>{ const o=document.createElement('option');o.value=c;o.textContent=c;el.appendChild(o); });
+  });
+}
+
+// ═══════════ NAVEGACIÓN ═══════════
+function irA(sec){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+sec).classList.add('active');
+  const btn = document.getElementById('bnav-'+sec);
+  if(btn) btn.classList.add('active');
+  if(sec==='ofertas') renderFeed();
+  if(sec==='negocios') renderNegocios();
+  if(sec==='reputacion') renderRanking();
+  if(sec==='perfil') renderPerfil();
+  window.scrollTo(0,0);
+}
+
+// ═══════════ EXPRESION LIBRE ═══════════
+function cambiarEtab(tipo, btn){
+  document.querySelectorAll('.etab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const tmpl = document.getElementById('etemplates');
+  if(tipo==='plantillas'){ tmpl.classList.add('show'); }
+  else { tmpl.classList.remove('show'); document.getElementById('p-desc').focus(); }
+}
+
+function usarPlantilla(txt){
+  const ta = document.getElementById('p-desc');
+  ta.value = (ta.value ? ta.value + '\n\n' : '') + txt;
+  contarChars();
+  document.querySelectorAll('.etab')[0].click();
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+
+function contarChars(){
+  const n = (document.getElementById('p-desc').value || '').length;
+  document.getElementById('char-cnt').textContent = n;
+}
+
+// ═══════════ MODALES ═══════════
+function abrirTyC(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  const box = document.getElementById('modal-box');
+  box.innerHTML = `
+    <div class="modal-handle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:11px">
+      <div><div class="modal-title">📋 Términos y Condiciones</div><div class="modal-sub">Mercado Justo · v1.0 · 2025</div></div>
+      <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    </div>
+    <div class="tyc-content">
+      <h3>1. Responsabilidad del usuario</h3>El usuario que publica es el único responsable de la veracidad y legalidad del contenido. Al publicar, declara que los datos son fidedignos y de su conocimiento directo.
+      <h3>2. Contenido prohibido</h3>Está prohibido publicar información falsa, difamatoria o engañosa. Las denuncias sin fundamento pueden constituir delito de injuria o calumnia bajo la legislación chilena.
+      <h3>3. Evidencia</h3>Mercado Justo recomienda adjuntar evidencia fotográfica. Esto protege al usuario y da mayor credibilidad.
+      <h3>4. Limitación de responsabilidad</h3>Mercado Justo actúa como intermediario tecnológico. No verifica el contenido en tiempo real. Ante denuncias de contenido falso, actuará de buena fe para revisarlo.
+      <h3>5. Reportes</h3>Cualquier usuario puede reportar contenido falso. La plataforma se compromete a revisarlo en máximo 72 horas hábiles.
+      <h3>6. Datos personales</h3>Cumplimos con la Ley 19.628 y Ley 21.719 de Chile. Los datos no son vendidos a terceros. Para eliminar tu cuenta: contacto@mercadojusto.cl.
+      <h3>7. Jurisdicción</h3>Estos términos se rigen por las leyes de la República de Chile.
+    </div>
+    <button class="btn-pub" style="margin-top:13px" onclick="document.getElementById('modal').classList.remove('open');const c=document.getElementById('acepto-tyc');if(c)c.checked=true">✅ Entendido — Acepto los términos</button>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function reportarOferta(id){
+  const box = document.getElementById('modal-box');
+  box.innerHTML = `
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-title">🚩 Reportar publicación</div>
+    <div class="modal-sub">¿Qué problema tiene esta publicación?</div>
+    <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:13px">
+      ${['Información falsa o incorrecta','Precio equivocado','Negocio no existe','Oferta ya vencida','Spam o contenido inapropiado','Otro motivo'].map(r=>
+        `<label style="display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--gris-borde);border-radius:var(--r-sm);cursor:pointer;font-size:13px"><input type="radio" name="rep" value="${r}" style="accent-color:var(--rojo)"> ${r}</label>`
+      ).join('')}
+    </div>
+    <textarea id="rep-det" placeholder="Detalles adicionales (opcional)..." style="width:100%;border:1px solid var(--gris-borde);border-radius:var(--r-sm);padding:9px;font-family:'DM Sans',sans-serif;font-size:13px;resize:none;outline:none;min-height:65px;margin-bottom:10px"></textarea>
+    <button class="btn-pub" style="margin-top:0" onclick="enviarReporte(${id})">📨 Enviar reporte</button>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function enviarReporte(id){
+  if(!document.querySelector('input[name="rep"]:checked')){toast('⚠️ Selecciona un motivo');return;}
+  document.getElementById('modal').classList.remove('open');
+  toast('📨 Reporte enviado — Lo revisamos en 72h');
+}
+
+function cerrarModal(e){if(e.target.id==='modal')document.getElementById('modal').classList.remove('open')}
+
+// ═══════════ FEED ═══════════
+function renderFeed(){
+  const busq = document.getElementById('f-buscar').value.toLowerCase();
+  const cat = document.getElementById('f-cat').value;
+  const com = document.getElementById('f-comuna').value;
+  const est = document.getElementById('f-estado').value;
+  let lista = E.ofertas.filter(o=>{
+    const mb = !busq || o.producto.toLowerCase().includes(busq)||o.local.toLowerCase().includes(busq)||o.comuna.toLowerCase().includes(busq);
+    const mc = !cat || o.cat===cat;
+    const mco = !com || o.comuna===com;
+    const me = !est || getEst(o)===est;
+    return mb&&mc&&mco&&me;
+  });
+  const feed = document.getElementById('feed');
+  if(!lista.length){ feed.innerHTML='<div class="empty"><div class="empty-icon">🔍</div>No hay ofertas con esos filtros.<br>¡Sé el primero en publicar!</div>'; return; }
+  feed.innerHTML = lista.map(o=>cardOferta(o)).join('');
+  actualizarStats();
+}
+
+function getEst(o){
+  const t=o.si+o.no;
+  if(!t) return 'disponible';
+  const p=o.si/t;
+  return p>=0.6?'disponible':p>=0.3?'dudoso':'agotado';
+}
+
+function cardOferta(o){
+  const st=getEst(o);
+  const t=o.si+o.no;
+  const pct=t?Math.round(o.si/t*100):100;
+  const badges={disponible:'<span class="estado-badge badge-disponible"><span class="dot"></span>Disponible</span>',dudoso:'<span class="estado-badge badge-dudoso"><span class="dot"></span>Dudoso</span>',agotado:'<span class="estado-badge badge-agotado"><span class="dot"></span>Agotado</span>'};
+  const ah=o.precioRef?o.precioRef-o.precio:0;
+  return `<div class="oferta-card" id="of-${o.id}">
+    <div class="oferta-head">
+      <div class="oferta-info">
+        <div class="oferta-badges">${badges[st]}${o.evidencia?'<span class="ev-badge">📎 Con evidencia</span>':''}</div>
+        <div class="oferta-producto">${o.producto}</div>
+        <div class="oferta-meta">
+          <span class="oferta-local">📍 ${o.local}</span>
+          <span>${o.comuna}</span>
+          <span class="oferta-cat">${o.cat}</span>
+          <span style="color:var(--gris-borde)">·</span>
+          <span>${o.user}</span>
+          <span style="color:var(--gris-borde)">·</span>
+          <span>${o.fecha}</span>
+        </div>
+        ${o.desc?`<div class="oferta-desc">${o.desc.substring(0,200)}${o.desc.length>200?'... <span style="color:var(--rojo);cursor:pointer;font-size:11px;font-weight:600" onclick="verDescCompleta(${o.id})">ver más</span>':''}</div>`:''}
+      </div>
+      <div class="oferta-precio-wrap">
+        <div class="oferta-precio">$${o.precio.toLocaleString('es-CL')}</div>
+        ${o.precioRef?`<div class="oferta-precio-ref">$${o.precioRef.toLocaleString('es-CL')}</div><div class="oferta-ahorro">-$${ah.toLocaleString('es-CL')}</div>`:''}
+      </div>
+    </div>
+    <div class="stock-sec">
+      <div class="stock-top"><span class="stock-label">¿Sigue disponible?</span><span class="stock-counts"><span class="count-yes">✓ ${o.si}</span> · <span class="count-no">✗ ${o.no}</span></span></div>
+      <div class="stock-progress"><div class="stock-fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="oferta-acc">
+      <button class="btn-si" onclick="votar(${o.id},true)">✅ Disponible</button>
+      <button class="btn-no" onclick="votar(${o.id},false)">❌ Agotado</button>
+      <button class="btn-sm" onclick="toggleCmts(${o.id})">💬 ${o.comentarios.length}</button>
+      <button class="btn-sm" onclick="reportarOferta(${o.id})" title="Reportar">🚩</button>
+    </div>
+    <div class="cmts-wrap" id="cmts-${o.id}">
+      ${o.comentarios.map(c=>`<div class="cmt"><div class="cmt-user">💬 ${c.user} · ${c.fecha}</div>${c.texto}</div>`).join('')}
+      <div class="cmt-form"><input id="ci-${o.id}" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter')envCmt(${o.id})"><button class="btn-send" onclick="envCmt(${o.id})">Enviar</button></div>
+    </div>
+  </div>`;
+}
+
+function verDescCompleta(id){
+  const o=E.ofertas.find(x=>x.id===id);
+  if(!o) return;
+  const box=document.getElementById('modal-box');
+  box.innerHTML=`<div class="modal-handle"></div>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-title">${o.producto}</div>
+    <div style="font-size:12px;color:var(--gris-texto);margin-bottom:12px">${o.local} · ${o.comuna}</div>
+    <div style="font-size:13.5px;line-height:1.75;color:var(--negro);white-space:pre-wrap">${o.desc}</div>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function votar(id,pos){
+  const o=E.ofertas.find(x=>x.id===id);
+  if(!o) return;
+  if(pos){o.si++;E.perfil.confs++;sumarPts(5);toast('✅ +5 pts — ¡Gracias!');}
+  else{o.no++;sumarPts(3);toast('📢 +3 pts — Reportado agotado');}
+  save();renderFeed();
+}
+
+function toggleCmts(id){document.getElementById('cmts-'+id).classList.toggle('open')}
+
+function envCmt(id){
+  const inp=document.getElementById('ci-'+id);
+  const txt=inp.value.trim();if(!txt) return;
+  const o=E.ofertas.find(x=>x.id===id);
+  o.comentarios.push({user:E.perfil.nombre||'Anónimo',texto:txt,fecha:'ahora'});
+  sumarPts(2);save();toast('💬 +2 pts — Comentario publicado');renderFeed();
+  setTimeout(()=>document.getElementById('cmts-'+id).classList.add('open'),50);
+}
+
+function actualizarStats(){
+  document.getElementById('st-of').textContent=E.ofertas.length;
+  document.getElementById('st-us').textContent=new Set(E.ofertas.map(o=>o.user)).size+E.usuarios.length;
+  const tot=E.ofertas.reduce((s,o)=>s+(o.precioRef?(o.precioRef-o.precio)*o.si:0),0);
+  document.getElementById('st-ah').textContent='$'+Math.round(tot/1000)+'K';
+}
+
+// ═══════════ PUBLICAR ═══════════
+function previewImgs(ev){
+  const w=document.getElementById('up-preview');w.innerHTML='';
+  Array.from(ev.target.files).forEach(f=>{const img=document.createElement('img');img.src=URL.createObjectURL(f);img.className='preview-img';w.appendChild(img);});
+}
+
+function publicarOferta(){
+  const prod=document.getElementById('p-prod').value.trim();
+  const precio=parseInt(document.getElementById('p-precio').value);
+  const pref=parseInt(document.getElementById('p-pref').value)||null;
+  const local=document.getElementById('p-local').value.trim();
+  const cat=document.getElementById('p-cat').value;
+  const dir=document.getElementById('p-dir').value.trim();
+  const comuna=document.getElementById('p-comuna').value;
+  const desc=document.getElementById('p-desc').value.trim();
+  const ev=document.getElementById('up-preview').children.length>0;
+
+  if(!prod||!precio||!local||!cat||!comuna){toast('⚠️ Completa los campos obligatorios (*)');return;}
+  if(!desc){toast('⚠️ Agrega una descripción — cuenta qué encontraste');return;}
+  if(!document.getElementById('acepto-tyc').checked){toast('⚠️ Debes aceptar los Términos y Condiciones');return;}
+
+  E.ofertas.unshift({id:E.nextId++,producto:prod,precio,precioRef:pref,local,dir,comuna,cat,desc,user:E.perfil.nombre||'Anónimo',fecha:'ahora',si:1,no:0,comentarios:[],evidencia:ev});
+  E.perfil.pubs++;
+  let pts=10;if(ev)pts+=8;
+  sumarPts(pts);save();toast(`🎉 +${pts} pts — ¡Publicado!`);
+
+  ['p-prod','p-precio','p-pref','p-local','p-dir','p-desc'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('p-cat').value='';
+  document.getElementById('p-comuna').value='';
+  document.getElementById('up-preview').innerHTML='';
+  document.getElementById('acepto-tyc').checked=false;
+  document.getElementById('char-cnt').textContent='0';
+  irA('ofertas');
+}
+
+// ═══════════ NEGOCIOS ═══════════
+function renderNegocios(){
+  const busq=document.getElementById('bn-buscar').value.toLowerCase();
+  const com=document.getElementById('bn-comuna').value;
+  const tipo=document.getElementById('bn-tipo').value;
+  const lista=E.negocios.filter(n=>{
+    const mb=!busq||n.nombre.toLowerCase().includes(busq)||n.tipo.toLowerCase().includes(busq)||n.comuna.toLowerCase().includes(busq);
+    const mc=!com||n.comuna===com;
+    const mt=!tipo||n.tipo===tipo;
+    return mb&&mc&&mt;
+  });
+  document.getElementById('lista-negocios').innerHTML=lista.length?lista.map(n=>cardNeg(n)).join(''):'<div class="empty"><div class="empty-icon">🏪</div>No hay negocios con esos filtros.<br>¡Sé el primero en agregar uno!</div>';
+}
+
+function cardNeg(n){
+  const tot=n.likes+n.funas;
+  const sc=tot?Math.round(n.likes/tot*100):50;
+  const scCls=sc>=60?'score-verde':sc>=30?'score-amarillo':'score-rojo';
+  const lbl=sc>=60?'Confiable':sc>=30?'Precaución':'¡Alerta!';
+  const pp=tot?Math.round(n.likes/tot*100):50;
+  return `<div class="neg-card" id="neg-${n.id}">
+    <div class="neg-head">
+      <div class="neg-avatar" style="background:${n.funas>n.likes?'var(--rojo-light)':'var(--verde-light)'}">${n.emoji}</div>
+      <div style="flex:1;min-width:0">
+        <div class="neg-nombre">${n.nombre}</div>
+        <div class="neg-dir">📍 ${n.dir} · ${n.comuna}</div>
+        <div style="font-size:11px;color:var(--gris-texto);margin-top:1px">${n.tipo}</div>
+      </div>
+      <div class="neg-score"><div class="score-num ${scCls}">${sc}%</div><div class="score-label">${lbl}</div></div>
+    </div>
+    <div class="rep-bar">
+      <span class="rep-txt" style="color:var(--verde)">👍 ${n.likes}</span>
+      <div class="rep-track"><div class="rep-fill rep-pos" style="width:${pp}%"></div><div class="rep-fill rep-neg" style="width:${100-pp}%"></div></div>
+      <span class="rep-txt" style="color:var(--rojo)">👎 ${n.funas}</span>
+    </div>
+    <div class="neg-tags">
+      ${n.denuncias.length?`<span class="tag tag-r">⚠️ ${n.denuncias.length} denuncia${n.denuncias.length>1?'s':''}</span>`:''}
+      ${n.likes>n.funas*2?'<span class="tag tag-v">✅ Recomendado</span>':''}
+      ${n.funas>n.likes*2?'<span class="tag tag-r">🚨 Muy reclamado</span>':''}
+    </div>
+    <div class="neg-acc">
+      <button class="btn-funa" onclick="funarNeg(${n.id})">🚨 Funar</button>
+      <button class="btn-like" onclick="likeNeg(${n.id})">👍 Recomendar</button>
+      <button class="btn-ver" onclick="toggleDen(${n.id})">Ver (${n.denuncias.length})</button>
+    </div>
+    <div class="den-panel" id="den-${n.id}">
+      ${!n.denuncias.length?'<div style="font-size:12.5px;color:var(--gris-texto)">Sin denuncias aún.</div>':n.denuncias.map(d=>`<div class="den-item"><div class="den-user">👤 ${d.user} · ${d.fecha}</div>${d.texto}${d.evidencia?'<div style="font-size:11px;color:var(--rojo);font-weight:600;margin-top:3px">📎 Con evidencia</div>':''}</div>`).join('')}
+      <div class="den-form">
+        <div style="font-size:12px;font-weight:600;margin-bottom:5px">+ Agregar denuncia</div>
+        <textarea id="dt-${n.id}" placeholder="Describe qué pasó. Sé específico y objetivo. Mientras más detalle, más útil es para la comunidad..." rows="3"></textarea>
+        <div style="display:flex;gap:7px;align-items:center;margin-top:6px">
+          <button class="btn-send" onclick="envDen(${n.id})">Publicar</button>
+          <span style="font-size:11px;color:var(--gris-texto)">+6 pts</span>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleDen(id){document.getElementById('den-'+id).classList.toggle('open')}
+function funarNeg(id){const n=E.negocios.find(x=>x.id===id);n.funas++;sumarPts(6);save();toast('🚨 +6 pts — Denuncia registrada');renderNegocios();setTimeout(()=>document.getElementById('den-'+id).classList.add('open'),50)}
+function likeNeg(id){const n=E.negocios.find(x=>x.id===id);n.likes++;sumarPts(2);save();toast('👍 +2 pts — Gracias');renderNegocios()}
+function envDen(id){
+  const txt=document.getElementById('dt-'+id).value.trim();
+  if(!txt){toast('⚠️ Escribe tu denuncia primero');return;}
+  const n=E.negocios.find(x=>x.id===id);
+  n.denuncias.push({user:E.perfil.nombre||'Anónimo',texto:txt,fecha:'ahora',evidencia:false});
+  n.funas++;sumarPts(6);save();toast('📢 +6 pts — Denuncia publicada');renderNegocios();
+  setTimeout(()=>document.getElementById('den-'+id).classList.add('open'),50);
+}
+
+function abrirNuevoNegocio(){
+  const box=document.getElementById('modal-box');
+  box.innerHTML=`
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-title">🏪 Agregar negocio</div>
+    <div class="modal-sub">Agrega un negocio para que la comunidad lo evalúe.</div>
+    <div class="fg" style="margin-bottom:10px"><label class="flabel">Nombre del negocio *</label><input class="finput" id="nn-n" placeholder="ej: Taller El Gato, Farmacia Salud..."></div>
+    <div class="fg" style="margin-bottom:10px"><label class="flabel">Tipo de negocio *</label>
+      <select class="fselect" id="nn-t"><option value="">Seleccionar...</option></select>
+    </div>
+    <div class="fg" style="margin-bottom:10px"><label class="flabel">Dirección</label><input class="finput" id="nn-d" placeholder="ej: Av. Principal 123"></div>
+    <div class="fg" style="margin-bottom:13px"><label class="flabel">Comuna *</label>
+      <select class="fselect" id="nn-c"><option value="">Seleccionar...</option></select>
+    </div>
+    <button class="btn-pub" style="margin-top:0" onclick="guardarNegocio()">✅ Agregar negocio</button>`;
+  document.getElementById('modal').classList.add('open');
+  // Poblar selects del modal
+  const selT=document.getElementById('nn-t');
+  const selC=document.getElementById('nn-c');
+  CATEGORIAS.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;selT.appendChild(o);});
+  COMUNAS_CHILE.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;selC.appendChild(o);});
+}
+
+function guardarNegocio(){
+  const nom=document.getElementById('nn-n').value.trim();
+  const tipo=document.getElementById('nn-t').value;
+  const dir=document.getElementById('nn-d').value.trim();
+  const com=document.getElementById('nn-c').value;
+  if(!nom||!com||!tipo){toast('⚠️ Nombre, tipo y comuna son obligatorios');return;}
+  const emoji = tipo.split(' ')[0];
+  E.negocios.unshift({id:Date.now(),nombre:nom,tipo,dir,comuna:com,emoji,likes:0,funas:0,denuncias:[]});
+  save();document.getElementById('modal').classList.remove('open');toast('✅ Negocio agregado');renderNegocios();
+}
+
+// ═══════════ RANKING ═══════════
+function renderRanking(){
+  const p=E.perfil;
+  let todos=[...E.usuarios];
+  if(p.nombre){const ya=todos.find(u=>u.nombre===p.nombre);if(!ya)todos.push({nombre:p.nombre,pts:p.pts,pubs:p.pubs,confs:p.confs,medallas:getMed(p.pts)});else ya.pts=Math.max(ya.pts,p.pts);}
+  todos.sort((a,b)=>b.pts-a.pts);
+  const pc=['top1','top2','top3'];
+  document.getElementById('lista-ranking').innerHTML=todos.map((u,i)=>`
+    <div class="rank-card">
+      <div class="rank-pos ${pc[i]||''}">${i+1}</div>
+      <div class="rank-av">${u.nombre.charAt(0).toUpperCase()}</div>
+      <div class="rank-info">
+        <div class="rank-nombre">${u.nombre}${p.nombre===u.nombre?' <span style="font-size:10px;color:var(--rojo)">(tú)</span>':''}</div>
+        <div class="rank-stats">${u.pubs} pubs · ${u.confs} conf.</div>
+        <div class="rank-med">${(u.medallas||[]).map(m=>`<span style="font-size:13px">${m}</span>`).join('')}</div>
+      </div>
+      <div class="rank-pts">${u.pts} pts</div>
+    </div>`).join('');
+}
+
+function getMed(pts){const m=[];if(pts>=10)m.push('🌱');if(pts>=30)m.push('⭐');if(pts>=60)m.push('🏅');if(pts>=100)m.push('🔥');return m;}
+
+// ═══════════ PERFIL ═══════════
+function renderPerfil(){
+  const p=E.perfil;
+  document.getElementById('inp-nombre').value=p.nombre;
+  const selC=document.getElementById('inp-comuna');
+  selC.value=p.comuna||'';
+  document.getElementById('pnombre').textContent=p.nombre||'Sin nombre';
+  document.getElementById('pav').textContent=p.nombre?p.nombre.charAt(0).toUpperCase():'?';
+  document.getElementById('ps-pts').textContent=p.pts;
+  document.getElementById('ps-pubs').textContent=p.pubs;
+  document.getElementById('ps-confs').textContent=p.confs;
+  document.getElementById('huser').textContent=p.nombre||'Mi Perfil';
+  document.getElementById('hav').textContent=p.nombre?p.nombre.charAt(0).toUpperCase():'👤';
+  const nv=p.pts<20?'Nuevo colaborador':p.pts<50?'Colaborador activo':p.pts<100?'Veedor confiable':'🔥 Experto de la comunidad';
+  document.getElementById('pnivel').textContent='Nivel: '+nv;
+  document.getElementById('pprem').textContent=p.premium?'⭐ Plan '+(p.premiumNombre||'Premium'):'';
+  const mis=E.ofertas.filter(o=>o.user===p.nombre);
+  document.getElementById('mis-pubs').innerHTML=!mis.length?'<div class="empty"><div class="empty-icon">📢</div>Aún no has publicado nada.<br>¡Comparte una oferta!</div>':mis.map(o=>`<div style="padding:10px;border:1px solid var(--gris-borde);border-radius:var(--r-sm);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center;gap:9px"><div style="min-width:0"><div style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${o.producto}</div><div style="font-size:11px;color:var(--gris-texto)">${o.local} · ${o.comuna}</div></div><div style="text-align:right;flex-shrink:0"><div style="font-size:12px"><span style="color:var(--verde)">✓${o.si}</span> <span style="color:var(--rojo)">✗${o.no}</span></div><div style="font-size:11px;color:var(--gris-texto)">$${o.precio.toLocaleString('es-CL')}</div></div></div>`).join('');
+}
+
+function guardarPerfil(){
+  E.perfil.nombre=document.getElementById('inp-nombre').value.trim();
+  E.perfil.comuna=document.getElementById('inp-comuna').value;
+  save();toast('✅ Perfil guardado');renderPerfil();
+}
+
+// ═══════════ IA ═══════════
+async function preguntarIA(){
+  const q=document.getElementById('ia-q').value.trim();if(!q)return;
+  const resp=document.getElementById('ia-resp');
+  const load=document.getElementById('ia-load');
+  resp.classList.remove('show');load.classList.add('show');
+  const ofRsm=E.ofertas.slice(0,6).map(o=>`${o.producto} a $${o.precio.toLocaleString('es-CL')} en ${o.local}, ${o.comuna}`).join('; ');
+  const negRsm=E.negocios.map(n=>`${n.nombre} (${n.tipo}, ${n.comuna}): ${n.likes} rec, ${n.funas} denuncias`).join('; ');
+  try{
+    const r=await fetch('/.netlify/functions/claude-proxy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:`Eres el asistente de Mercado Justo, app comunitaria chilena. Habla en español chileno, cercano y directo. Sé conciso y útil.\n\nOfertas activas: ${ofRsm}\nNegocios: ${negRsm}\n\nAyuda con precios, dónde comprar, negocios a evitar. Si preguntan por talleres, recuerda pedir diagnóstico escrito y boleta.`,messages:[{role:'user',content:q}]})});
+    const d=await r.json();
+    resp.textContent=d.content?.map(b=>b.text||'').join('')||'No pude obtener respuesta.';
+    resp.classList.add('show');
+  }catch{resp.textContent='Error al contactar la IA.';resp.classList.add('show');}
+  finally{load.classList.remove('show');document.getElementById('ia-q').value='';}
+}
+
+// ═══════════ STRIPE ═══════════
+const PLANES={
+  pro:{nombre:'Colaborador Pro',precio:2990,desc:'Ya puedes publicar sin límites.',items:'• Publicaciones ilimitadas\n• Badge ✓ Veedor Verificado\n• Ofertas destacadas en feed\n• Próximo cobro en 30 días: $2.990'},
+  negocio:{nombre:'Negocio Honesto',precio:9990,desc:'Tu perfil está verificado y aparece primero.',items:'• Sello oficial "Negocio Verificado"\n• Primero en resultados\n• Responder denuncias públicamente\n• Próximo cobro: $9.990'}
+};
+let planActivo=null;
+
+function iniciarCheckout(plan){
+  planActivo=plan;
+  const p=PLANES[plan];
+  document.getElementById('s-titulo').textContent=p.nombre;
+  document.getElementById('s-precio').textContent='$'+p.precio.toLocaleString('es-CL')+' / mes';
+  document.getElementById('res-plan').textContent=p.nombre;
+  document.getElementById('res-precio').textContent='$'+p.precio.toLocaleString('es-CL');
+  document.getElementById('res-total').textContent='$'+p.precio.toLocaleString('es-CL')+' CLP';
+  document.getElementById('stripe-planes').style.display='none';
+  document.getElementById('stripe-pago').style.display='block';
+  document.getElementById('stripe-exito').style.display='none';
+  ['s-email','s-card','s-exp','s-cvc','s-nombre'].forEach(id=>document.getElementById(id).value='');
+  window.scrollTo(0,0);
+}
+
+function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.replace(/(.{4})/g,'$1 ').trim();document.getElementById('card-brand').textContent=v.startsWith('4')?'💳':v.startsWith('5')?'🟠':'💳';}
+function fmtExp(el){let v=el.value.replace(/\D/g,'').substring(0,4);if(v.length>=2)v=v.substring(0,2)+' / '+v.substring(2);el.value=v;}
+
+function procesarPago(){
+  const em=document.getElementById('s-email').value.trim();
+  const cd=document.getElementById('s-card').value.replace(/\s/g,'');
+  const ex=document.getElementById('s-exp').value.trim();
+  const cv=document.getElementById('s-cvc').value.trim();
+  const nm=document.getElementById('s-nombre').value.trim();
+  if(!em||!cd||!ex||!cv||!nm){toast('⚠️ Completa todos los campos');return;}
+  if(!em.includes('@')){toast('⚠️ Correo inválido');return;}
+  if(cd.length<16){toast('⚠️ Número de tarjeta incompleto');return;}
+  const btn=document.getElementById('btn-pagar');
+  btn.textContent='⏳ Procesando...';btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='🔒 Pagar y activar';btn.disabled=false;
+    E.perfil.premium=planActivo;E.perfil.premiumNombre=PLANES[planActivo].nombre;save();
+    const p=PLANES[planActivo];
+    document.getElementById('exito-desc').textContent=p.desc;
+    document.getElementById('exito-items').innerHTML=p.items.replace(/\n/g,'<br>');
+    document.getElementById('stripe-pago').style.display='none';
+    document.getElementById('stripe-exito').style.display='block';
+    renderPerfil();toast('🎉 ¡Bienvenido a Premium!');
+  },2000);
+}
+
+function volverFeed(){
+  document.getElementById('stripe-planes').style.display='block';
+  document.getElementById('stripe-pago').style.display='none';
+  document.getElementById('stripe-exito').style.display='none';
+  irA('ofertas');
+}
+
+// ═══════════ UTILS ═══════════
+function sumarPts(p){E.perfil.pts+=p;save();}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function hace(h){if(h<1)return'ahora';if(h<24)return`hace ${h}h`;return`hace ${Math.round(h/24)}d`;}
+
+// ═══════════ PWA ═══════════
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredPrompt=e;
+  setTimeout(()=>{const b=document.getElementById('ib-android');if(b)b.style.transform='translateX(-50%) translateY(0)';},10000);
+});
+function instalarApp(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(r=>{if(r.outcome==='accepted')toast('🎉 ¡App instalada!');deferredPrompt=null;ocultarBanners();});}
+function ocultarBanners(){['ib-android','ib-ios'].forEach(id=>{const b=document.getElementById(id);if(b)b.style.transform='translateX(-50%) translateY(120px)';});}
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.matchMedia('(display-mode: standalone)').matches){
+  setTimeout(()=>{const b=document.getElementById('ib-ios');if(b)b.style.transform='translateX(-50%) translateY(0)';},12000);
+}
+
+// ═══════════ INIT ═══════════
+poblarSelects();
+renderFeed();
+</script>
+</body>
+</html>
